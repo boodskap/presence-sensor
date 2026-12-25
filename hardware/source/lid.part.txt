@@ -34,12 +34,16 @@ part "Lid" {
   // Four guides hold the board by the middle of its edges. Its corners stay free, for the two antennas and the pins
   let half = board / 2 + 0.3 mm
   sketch guides_plan on xy(13.2 mm) {
-    left = rect(2.4 mm, 8 mm, center: [at_x - half - 1.2 mm, at_y + 1.3 mm])
+    // why: thinner than the others, to leave room for the plug on the circuit board
+    left = rect(1.6 mm, 8 mm, center: [at_x - half - 0.8 mm, at_y + 1.3 mm])
     right = rect(2.4 mm, 5 mm, center: [at_x + half + 1.2 mm, at_y - 3 mm])
     top = rect(8 mm, 2.4 mm, center: [at_x + 3 mm, at_y + half + 1.2 mm])
     bottom = rect(8 mm, 2.4 mm, center: [at_x - 1.2 mm, at_y - half - 1.2 mm])
   }
   guides = extrude(guides_plan, 9.6 mm)
+  // Wider root for the thinner guide, where the plug does not reach, so that it stands on the thick part of the lid
+  sketch root_plan on xy(19.2 mm) { root = rect(2.4 mm, 8 mm, center: [at_x - half - 1.2 mm, at_y + 1.3 mm]) }
+  root = extrude(root_plan, 3.6 mm)
   // Small steps that the board's front rests on, where it carries no parts
   sketch steps_plan on xy(front) {
     left = rect(1.6 mm, 4 mm, center: [at_x - half + 0.4 mm, at_y + 1.3 mm])

@@ -53,7 +53,7 @@ The pictures are drawn from the 3D model. Small details on the bought boards are
 
 ## Parts and cost
 
-About **₹2,660** for one sensor, before delivery. Prices come from Indian shops' pages and listings in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
+About **₹2,680** for one sensor wired by hand, before delivery. The optional [circuit board](#circuit-board) and its parts are extra. Prices come from Indian shops' pages and listings in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
 
 | Part | About ₹ |
 |---|---|
@@ -65,8 +65,9 @@ About **₹2,660** for one sensor, before delivery. Prices come from Indian shop
 | Electrolytic capacitor 100 µF, 10 V or more, about 5 × 11 mm | 5 (est.) |
 | Ceramic capacitor 100 nF | 2 (est.) |
 | M2.5 × 8 mm screws: 3 pan head, 4 countersunk | 30 (est.) |
+| Four wall screws with plugs: two 4 mm pan head, two 3.5 mm countersunk | 20 (est.) |
 | About 65 g of PETG or ASA filament | 80 (est.) |
-| Wire, heat-shrink tube, foam and mounting tape, hot glue, epoxy | 100 (est.) |
+| Wire, heat-shrink tube, foam tape, hot glue, epoxy | 100 (est.) |
 
 > [!WARNING]
 > **The letter S matters.** The LD2410, LD2410B and LD2410C look alike, and shops mix them up. They need 5 V and draw about 80 mA, which would empty this battery in less than a day. The LD2410S is a square board of 20 × 20 mm for 3.3 V. We found only one Indian seller that names it, so ask for the exact model before you pay.
@@ -85,7 +86,9 @@ Use PETG or ASA with 4 walls and 0.2 mm layers. Nothing needs supports, and the 
 
 [`presence_sensor_plate.3mf`](hardware/presence_sensor_plate.3mf) holds all of them together, and [`presence_sensor.step`](hardware/presence_sensor.step) is for changing them in a CAD program.
 
-**If you printed `case`, `pack_shell` or `pack_cover` before 25 December 2026, 11 PM India time,** print the shell and the cover again. The latch was too weak against a pull, and the shell had no holes for the cover's screws. Print the case again too, because its end wall is now thicker at the latch. The lid is the same.
+**Do not use parts printed from files before 25 December 2026, 11:30 PM India time.** Print all four again: the case is held by four wall screws and is thicker at the latch, the pack has a new latch and deeper screw holes, and the lid leaves room for the circuit board's plug.
+
+**Print one pack shell first and try its latch.** How it lets go was calculated and not tried.
 
 **The window** is 0.8 mm thick, and the radar sits 6.2 mm behind it, half a wavelength of its signal. A lid of 2 mm would be close to the worst thickness: by calculation it throws back about a fifth of the signal each way, against a tenth for 0.8 mm. Use plain filament for the lid. Metallic, carbon-filled or conductive filament, metallic paint and foil stickers would block the radar.
 
@@ -121,6 +124,46 @@ The radio board has a 10 kΩ resistor from D0 to 3V3 and a small button from D0 
 > [!IMPORTANT]
 > An earlier version of this page had the radar's OT1 on D7 and OT2 on D0. Do not use that wiring, or a program from before this change: a missing radar could look like a person, and the resistor would take 0.33 mA whenever nobody is there. By calculation, that shortens the battery life from about 9 months to about 4. If you wired one that way, swap the two wires, cut the pin and load the new program.
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. You can still wire the sensor by hand instead.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+**What is different from the hand wiring**
+
+- The radar has its own 3.3 V regulator (U3, MCP1700), fed from the battery, because it takes short gulps of up to about 120 mA. The regulator needs about 2 µA for itself, which hardly changes the battery life.
+- The XIAO's D0 pin stays whole. The board does not join it to the radio board, so there is nothing to cut.
+- A transistor (Q1) is meant to keep a reversed battery away from the XIAO. Check the polarity with a meter all the same.
+
+**Ordering.** Send [`presence_sensor_gerbers.zip`](hardware/pcb/fabrication/presence_sensor_gerbers.zip) to a board maker: 2 layers, 1.6 mm thick, lead-free finish. The [parts list](hardware/pcb/fabrication/presence_sensor_parts_list.csv) and the placement file are for having the small parts fitted. Choose the shop's part numbers yourself, and check each part's direction in the maker's preview. To review it, start with the [schematic](hardware/pcb/fabrication/presence_sensor_schematic.pdf).
+
+**Check before you order:** the regulator's pins (1 GND, 2 OUT, 3 IN) and its allowed capacitors in Microchip's data sheet, and the height of your kit. We assumed sockets of 8.5 mm on the radio board and 1.2 mm for the thickness of both radio boards.
+
+| Plug | Goes to |
+|---|---|
+| J1 BATTERY, JST PH, 2 pins | the contacts in the case's tower, + and − as marked |
+| J2 RADAR, JST XH, 5 pins, about 8 cm of cable | radar: 3V to 3V3, G to GND, OT1 to OT1, RX to RX, OT2 to OT2 |
+
+**Putting the board together**
+
+1. Solder the small parts, or have the board maker do it. Then solder the two plugs.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Put the XIAO on with the wires through the two inner holes, plus to plus. Check that they touch nothing else, solder the 14 pins and then the two wires.
+3. Solder two rows of 7 pins for the radio board. Plug it on **face down, with its button at the end marked BUTTON.** The wrong way round puts the supply on the wrong pins. Fit the antenna.
+4. Cut everything under the board to 2 mm or less.
+5. Shorten the radar's pins and solder the cable to them. Compare each wire with the names on both boards, because the order is not the same as on every radar cable you can buy.
+6. Before any power, check with a meter that BAT+ and GND, 3V3 and GND, 5V and GND, and the radar plug's 3V and G are not joined.
+7. Power it from USB first, without battery and radar, and load the program. Unplug USB, check the battery's polarity with a meter, and plug the battery in. Then measure 3.3 V between 3V and G. Take the battery out, plug in the radar, and put the battery back.
+
+Try the radar with the battery in. USB alone may not supply its gulps.
+
+**In the case,** the board lies on three posts and takes three **M2 × 5 mm** screws. A longer one can come through the floor. Put the two wall screws at the ends of the bay in before the board, because it covers them. Keep the radio's antenna flat along the end wall, away from the radar and the battery.
+
 ## Loading the firmware
 
 The program loads from the Arduino IDE over USB-C. **Fit the antenna before you power the radio.**
@@ -141,15 +184,17 @@ First load the firmware and try everything on the table.
 
 ![Left: radar and radio in the open case. Right: the radar in its holder behind the lid](docs/images/inside.png)
 
+These steps are for hand wiring. With the [circuit board](#circuit-board), its own steps replace steps 2 and 4.
+
 1. Glue the spring half of the contacts into the case's tower, with its wires led out through the opening.
 2. Cut the XIAO's D0 pin and check it, as described under [Before you join the two boards](#before-you-join-the-two-boards). Solder everything else as in the wiring diagram, with about 8 cm of wire to the radar, so that the lid can come off. Insulate every joint. Shorten the radar's pins if they touch the floor.
 3. Lay the radar into the holder behind the lid, **with its two golden antennas and the black chip toward the lid.** Its five pins point into the case. The board rests on three small steps. Fix it with a little hot glue at the guides, and keep glue, wires and tape out of the space between the board and the window.
-4. Stick in the radio at the other end, with the reset button and the USB socket up. Keep its antenna flat along the end wall beside it, as far from the radar as it goes, and away from the battery. Keep all wires behind the radar, not in front of it. Screw on the lid.
+4. **Screw the case to the wall first** ([Hanging it up](#hanging-it-up)), because the electronics cover two of its four screws. Try everything on the table before that. Then stick in the radio at the other end, with the reset button and the USB socket up. Keep its antenna flat along the end wall beside it, as far from the radar as it goes, and away from the battery. Keep all wires behind the radar, not in front of it. Screw on the lid.
 5. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. Keep the cell's bare wires apart all the time, and do not solder onto the cell itself.
 6. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover with the three pan head screws.
 7. Put the pack's two tabs into the slots, and press the other end down until it clicks.
 
-**Test it before you hang it up.** Wait a minute, walk in front of it, and check that the receiver shows `presence` as yes. Then leave the room for ten minutes: it must change to no. `sensor_fault` must stay no.
+**Test it.** Wait a minute, walk in front of it, and check that the receiver shows `presence` as yes. Then leave the room for ten minutes: it must change to no. `sensor_fault` must stay no.
 
 ### Hanging it up
 
@@ -158,7 +203,7 @@ The radar looks straight out of the lid, up to about 60° to each side. The make
 1. Choose a wall that faces the sofa, desk or bed, at most 3 to 4 m away.
 2. Keep ceiling fans, table fans, AC outlets, curtains and large plants out of its view as well as you can. Point it away from mirrors and large metal surfaces.
 3. **It sees through thin walls, wooden doors and glass,** and weakly to the back. Do not hang it on a thin wall with a corridor or a neighbour behind it, and set how far it looks (below).
-4. Fix the case with two screws through the floor behind the pack (4.5 mm holes, 32 mm apart), or with strong mounting tape. It must not shake.
+4. Fix the case with **all four screws**: two 4 mm pan head screws behind the pack (32 mm apart), and two 3.5 mm countersunk screws at the ends of the electronics bay (71.6 mm apart). Put the end screws in before the electronics. With only the two behind the pack, a pull at the lid can crack the floor. Mounting tape is not enough.
 5. Put the pack in. The sensor starts to look after half a minute.
 
 ### Teaching it the empty room
@@ -257,7 +302,7 @@ The sensor sees nothing while the pack is out, and `count` starts again at 0. A 
 - **Dry indoor places only.** Rain, or sun through an outside door, is not for this case.
 - **A person at rest is hard to see.** Under a thick blanket, behind furniture, turned sideways or more than 4 m away, somebody can be missed. A longer `hold_min` helps.
 - **Moving things look like people.** Fans, curtains, plants in a draught, robot vacuums and pets can keep the room "occupied". Teach it the empty room, or make it look less far.
-- **The latch is printed plastic.** By simulation, with PETG at 40 °C, the pack should hold against a pull of 20 N (about 2 kg) with a factor of 2.4 or more. No printed part was tested, and a poor print can break sooner. Hang the sensor on a wall, not on a ceiling, and out of the reach of small children.
+- **The latch is printed plastic.** By simulation, with PETG at 40 °C, the pack should hold against a pull of 20 N (about 2 kg) with a factor of about 2.3 at its catch, the weakest place. The case on its four wall screws reaches about 8. These figures come from the shared indoor case, which this sensor uses unchanged. No printed part was tested, and a poor print can break sooner. Hang the sensor on a wall, not on a ceiling, and out of the reach of small children.
 - **It does not count people or tell them apart,** and does not say where they are.
 - **For 15 seconds after each report it does not believe the radar,** in case its own radio disturbed it. Somebody who only passes in those seconds is missed.
 - **Two of these radars facing each other** can disturb each other.
@@ -267,14 +312,14 @@ The sensor sees nothing while the pack is out, and `count` starts again at 0. A 
 
 ## To make this a product
 
-**Untested so far:** the print and its snap fit, the wiring, the radio range, the battery life, how well the radar sees through the window, how far it notices a person at rest, how it copes with Indian ceiling fans, whether the LoRa radio disturbs it, whether the 3.3 V supply holds when both draw their peaks together, and years of use.
+**Untested so far:** the print and its snap fit, the wiring, the circuit board, the radio range, the battery life, how well the radar sees through the window, how far it notices a person at rest, how it copes with Indian ceiling fans, whether the LoRa radio disturbs it, whether the 3.3 V supply holds when both draw their peaks together, and years of use.
 
 **What to improve**
 
 - Measure the radar's current first, in real rooms and at different distances, since it decides the battery life.
 - Try it with people who sit, read and sleep, with different fans, and count both kinds of mistake over weeks.
 - Add an infrared motion part that wakes the radar. That could save much of its current in rooms that are often empty.
-- One small circuit board with the radio module, the charger and the radar chip, in place of three boards and loose parts.
+- The next board: one with its own certified radio module, the charger and the radar chip, in place of the bought boards on today's [circuit board](#circuit-board).
 - A teaching button on the outside, or teaching from the web page. A window shaped and tested for 24 GHz.
 - Reading the distance as well, to tell a person from a fan at a known place.
 - A battery and charger with a temperature sensor, and a USB-C socket that works with every cable.
@@ -299,6 +344,7 @@ The sensor sees nothing while the pack is out, and `count` starts again at 0. A 
 | [`firmware/presence_sensor`](firmware/presence_sensor) | The program. `radar.h` sets up the HLK-LD2410S and teaches it, and `presence_watch.h` decides when a room counts as occupied. Both can be used in other products. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
 | [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model in `source` |
+| [`hardware/pcb`](hardware/pcb) | The circuit board: a KiCad 9 project, a STEP file, and the files for the board maker in `fabrication` |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 
