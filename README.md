@@ -6,7 +6,7 @@ A battery sensor that tells you whether somebody is in a room, meant to notice a
 |---|---|
 | ![The sensor, with a fine line around the radar's window beside the battery pack](docs/images/presence_sensor.png) | ![The battery pack tipped out of the case](docs/images/pack_out.png) |
 
-The case is 83 × 75 × 24 mm. The radar sits behind the square on the lid, so there is no hole and no lens.
+The case is 83 × 75 × 24 mm, and 1.4 mm longer where the latch holds on. The radar sits behind the square on the lid, so there is no hole and no lens.
 
 > [!IMPORTANT]
 > This is a proof of concept, meant for a company to take and develop into a finished product. The program compiles and its logic is tested on a computer against a pretend radar, but nothing has been printed, wired or run on real boards yet. Have someone qualified check the design and the wiring before you use it.
@@ -85,6 +85,8 @@ Use PETG or ASA with 4 walls and 0.2 mm layers. Nothing needs supports, and the 
 
 [`presence_sensor_plate.3mf`](hardware/presence_sensor_plate.3mf) holds all of them together, and [`presence_sensor.step`](hardware/presence_sensor.step) is for changing them in a CAD program.
 
+**If you printed `case`, `pack_shell` or `pack_cover` before 25 December 2026, 11 PM India time,** print the shell and the cover again. The latch was too weak against a pull, and the shell had no holes for the cover's screws. Print the case again too, because its end wall is now thicker at the latch. The lid is the same.
+
 **The window** is 0.8 mm thick, and the radar sits 6.2 mm behind it, half a wavelength of its signal. A lid of 2 mm would be close to the worst thickness: by calculation it throws back about a fifth of the signal each way, against a tenth for 0.8 mm. Use plain filament for the lid. Metallic, carbon-filled or conductive filament, metallic paint and foil stickers would block the radar.
 
 ## Wiring
@@ -144,7 +146,7 @@ First load the firmware and try everything on the table.
 3. Lay the radar into the holder behind the lid, **with its two golden antennas and the black chip toward the lid.** Its five pins point into the case. The board rests on three small steps. Fix it with a little hot glue at the guides, and keep glue, wires and tape out of the space between the board and the window.
 4. Stick in the radio at the other end, with the reset button and the USB socket up. Keep its antenna flat along the end wall beside it, as far from the radar as it goes, and away from the battery. Keep all wires behind the radar, not in front of it. Screw on the lid.
 5. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. Keep the cell's bare wires apart all the time, and do not solder onto the cell itself.
-6. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover.
+6. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover with the three pan head screws.
 7. Put the pack's two tabs into the slots, and press the other end down until it clicks.
 
 **Test it before you hang it up.** Wait a minute, walk in front of it, and check that the receiver shows `presence` as yes. Then leave the room for ten minutes: it must change to no. `sensor_fault` must stay no.
@@ -238,7 +240,7 @@ We found no independent measurement of the radar's current. A larger view, a bus
 
 There is no solar panel, because it is too dark in most rooms. To charge:
 
-1. Press the button at the pack's end toward the pack, and lift that end out. The sensor stays on the wall.
+1. Press the button at the pack's end toward the pack, and lift that end out. Let the pack slide a little toward the button end as it tips, so that its tabs come free. The sensor stays on the wall.
 2. Plug a standard USB cable and charger into the pack. It takes two to three hours.
 3. Tabs in first, then press the other end down until it clicks.
 
@@ -255,6 +257,7 @@ The sensor sees nothing while the pack is out, and `count` starts again at 0. A 
 - **Dry indoor places only.** Rain, or sun through an outside door, is not for this case.
 - **A person at rest is hard to see.** Under a thick blanket, behind furniture, turned sideways or more than 4 m away, somebody can be missed. A longer `hold_min` helps.
 - **Moving things look like people.** Fans, curtains, plants in a draught, robot vacuums and pets can keep the room "occupied". Teach it the empty room, or make it look less far.
+- **The latch is printed plastic.** By simulation, with PETG at 40 °C, the pack should hold against a pull of 20 N (about 2 kg) with a factor of 2.4 or more. No printed part was tested, and a poor print can break sooner. Hang the sensor on a wall, not on a ceiling, and out of the reach of small children.
 - **It does not count people or tell them apart,** and does not say where they are.
 - **For 15 seconds after each report it does not believe the radar,** in case its own radio disturbed it. Somebody who only passes in those seconds is missed.
 - **Two of these radars facing each other** can disturb each other.
