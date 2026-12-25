@@ -1,0 +1,25 @@
+partdown 3
+part "Radar board" {
+  bought
+  designation "Hi-Link HLK-LD2410S presence radar"
+  mass 3 g
+  color "#1f5f86"
+  // Outline and pins from the maker's drawing. rough: the height of chip, plastic strip and pins
+  sketch board_plan on xy(-1.2 mm) { outline = rect(20 mm, 20 mm, corner: 2 mm) }
+  board = extrude(board_plan, 1.2 mm)
+  // Radar chip, between the two antennas on the front
+  sketch chip_plan on xy { chip = rect(4.4 mm, 4.4 mm, center: [-0.8 mm, -0.8 mm]) }
+  chip = extrude(chip_plan, 0.9 mm)
+  // Copper of the sending and receiving antennas
+  sketch antennas_plan on xy {
+    a = rect(6 mm, 2.5 mm, center: [-4.7 mm, 6.3 mm])
+    b = rect(6 mm, 2.5 mm, center: [4.7 mm, -6.4 mm])
+  }
+  antennas = extrude(antennas_plan, 0.1 mm)
+  // Pin strip on the back: 3V3, GND, OT1, RX, OT2 from bottom to top
+  sketch strip_plan on xy(-3.7 mm) { strip = rect(2.5 mm, 12.7 mm, center: [8.4 mm, 3.3 mm]) }
+  strip = extrude(strip_plan, 2.5 mm)
+  sketch pins_plan on xy(-9.7 mm) { pins = repeat(rect(0.64 mm, 0.64 mm), at: [[8.4 mm, 8.38 mm], [8.4 mm, 5.84 mm], [8.4 mm, 3.3 mm], [8.4 mm, 0.76 mm], [8.4 mm, -1.78 mm]]) }
+  pins = extrude(pins_plan, 10.2 mm)
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

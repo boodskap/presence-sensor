@@ -1,0 +1,55 @@
+partdown 3
+part "Lid" {
+  use case = part("case.part")
+  material "PETG"
+  color "#ece9e1"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "ASA"
+  // The radar looks through this skin. Thinner lets more through; 0.8 mm is four printed layers
+  param skin = 0.8 mm in 0.4..2 mm "Radar window thickness"
+  // Half a wavelength at 24 GHz, so that the echo from the window disturbs the radar least
+  param gap = 6.2 mm in 3..9 mm "Radar board to window"
+  // rough: the maker draws the board 20 x 20 mm and 1.2 mm thick
+  param board = 20 mm in 18..24 mm "Radar board size"
+  let room = case.room
+  let width = room + 2.6 mm
+  let at_x = -14 mm
+  let at_y = 41.2 mm + room / 2
+  let front = 23.6 mm - skin - gap
+  // Covers the electronics bay, level with the pack's face
+  sketch plan on xy(21.6 mm) { outline = rect(82.8 mm, width, center: [0, 40.6 mm + width / 2]) }
+  plate = extrude(plan, 2 mm)
+  far_corners = fillet(edges(plate.back, plate.left + plate.right), 5 mm)
+  soft = chamfer(edges(plate.top, plate.sides + far_corners), 0.6 mm)
+  screws = hole(plate.top, at: [[-36.2 mm, 44.4 mm], [36.2 mm, 44.4 mm], [-36.2 mm, 38 mm + room], [36.2 mm, 38 mm + room]], d: 2.8 mm, countersink_d: 5 mm)
+
+  // Thin window behind which the radar sits, cut from the inside so that the face stays smooth
+  sketch window_plan on xy(21.6 mm) { pocket = rect(board + 4 mm, board + 4 mm, corner: 2 mm, center: [at_x, at_y]) }
+  window = cut(window_plan, depth: 2 mm - skin, from: skin - 2 mm)
+
+  // Fine line on the face around the window: keep paint, tape and stickers off it
+  sketch mark_plan on xy(23.6 mm) { line = rect(board + 8 mm, board + 8 mm, corner: 4 mm, center: [at_x, at_y]) - rect(board + 6.8 mm, board + 6.8 mm, corner: 3.4 mm, center: [at_x, at_y]) }
+  mark = cut(mark_plan, depth: 0.4 mm)
+
+  // Four guides hold the board by the middle of its edges. Its corners stay free, for the two antennas and the pins
+  let half = board / 2 + 0.3 mm
+  sketch guides_plan on xy(13.2 mm) {
+    left = rect(2.4 mm, 8 mm, center: [at_x - half - 1.2 mm, at_y + 1.3 mm])
+    right = rect(2.4 mm, 5 mm, center: [at_x + half + 1.2 mm, at_y - 3 mm])
+    top = rect(8 mm, 2.4 mm, center: [at_x + 3 mm, at_y + half + 1.2 mm])
+    bottom = rect(8 mm, 2.4 mm, center: [at_x - 1.2 mm, at_y - half - 1.2 mm])
+  }
+  guides = extrude(guides_plan, 9.6 mm)
+  // Small steps that the board's front rests on, where it carries no parts
+  sketch steps_plan on xy(front) {
+    left = rect(1.6 mm, 4 mm, center: [at_x - half + 0.4 mm, at_y + 1.3 mm])
+    top = rect(4 mm, 1.6 mm, center: [at_x + 3 mm, at_y + half - 0.4 mm])
+    bottom = rect(2.4 mm, 1.6 mm, center: [at_x - 1.2 mm, at_y - half + 0.4 mm])
+  }
+  steps = extrude(steps_plan, gap)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame radar_seat = place(origin: [at_x, at_y, front], z: [0, 0, 1])
+  // Prints with its outer face down, so that the window is its first layers and nothing needs supports
+  frame print_bed = place(plate.top, at: [0, 50 mm])
+}
