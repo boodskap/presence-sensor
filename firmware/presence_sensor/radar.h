@@ -9,12 +9,14 @@
 
 class Radar {
  public:
-  // someonePin goes to the radar's OT2, and txPin, which is the port's own TX pin, to its RX.
-  Radar(decltype(Serial1)& port, uint8_t someonePin, uint8_t txPin) : port_(port), someonePin_(someonePin), txPin_(txPin) {}
+  // someonePin goes to the radar's OT2, rxPin to its OT1, and txPin to its RX.
+  Radar(decltype(Serial1)& port, uint8_t someonePin, uint8_t rxPin, uint8_t txPin)
+      : port_(port), someonePin_(someonePin), rxPin_(rxPin), txPin_(txPin) {}
 
   void begin() {
     // Pulled down, so that a broken wire does not look like a person.
     pinMode(someonePin_, INPUT_PULLDOWN);
+    port_.setPins(rxPin_, txPin_);
     rest();
   }
 
@@ -187,7 +189,7 @@ class Radar {
   enum Kind : uint8_t { kNothing, kAnswer, kReport };
 
   decltype(Serial1)& port_;
-  const uint8_t someonePin_, txPin_;
+  const uint8_t someonePin_, rxPin_, txPin_;
   uint8_t kind_ = kNothing, matched_ = 0, size_ = 0, got_ = 0;
   uint8_t frame_[80] = {};
   const uint8_t* answer_ = frame_;

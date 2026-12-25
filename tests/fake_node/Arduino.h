@@ -90,12 +90,14 @@ extern FakeRadar fakeRadar;
 struct FakeSerial {
   bool isOpen = false;
   uint32_t openMs = 0;
+  int rx = D7, tx = D6;  // as on the XIAO unless setPins() changes them
+  void setPins(uint8_t rxPin, uint8_t txPin) { rx = rxPin; tx = txPin; }
   void begin(uint32_t baud) { isOpen = baud == 115200; fakeRadar.out.clear(); }
   void end() { isOpen = false; }
   explicit operator bool() const { return isOpen; }
-  int available() { return isOpen ? int(fakeRadar.out.size()) : 0; }
+  int available() { return isOpen && rx == D0 ? int(fakeRadar.out.size()) : 0; }
   int read() { const int b = fakeRadar.out.front(); fakeRadar.out.pop_front(); return b; }
-  void write(const uint8_t* data, size_t size) { if (isOpen) for (size_t i = 0; i < size; i++) fakeRadar.take(data[i]); }
+  void write(const uint8_t* data, size_t size) { if (isOpen && tx == D6) for (size_t i = 0; i < size; i++) fakeRadar.take(data[i]); }
   void flush() {}
 };
 extern FakeSerial Serial1;
@@ -106,8 +108,9 @@ inline void delay(uint32_t ms) {
   fakeRadar.tick();
 }
 extern bool fakePulledDown, fakeLineQuiet;
-inline void pinMode(uint8_t pin, uint8_t mode) { if (pin == D0) fakePulledDown = mode == INPUT_PULLDOWN; }
+inline void pinMode(uint8_t pin, uint8_t mode) { if (pin == D7) fakePulledDown = mode == INPUT_PULLDOWN; }
 inline void digitalWrite(uint8_t pin, uint8_t level) { if (pin == D6) fakeLineQuiet = level == HIGH; }
 inline int digitalRead(uint8_t pin) {
-  return pin == D0 && fakePulledDown && fakeRadar.connected && !fakeRadar.configuring && fakeRadar.someone ? HIGH : LOW;
+  if (pin == D0) return HIGH;  // the radio board pulls it up
+  return pin == D7 && fakePulledDown && fakeRadar.connected && !fakeRadar.configuring && fakeRadar.someone ? HIGH : LOW;
 }

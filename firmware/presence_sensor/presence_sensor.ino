@@ -8,7 +8,10 @@
 #include "presence_watch.h"
 #include "radar.h"
 
-Radar radar(Serial1, D0, D6);
+// The Wio-SX1262 board pulls D0 up to 3V3 with 10 kOhm. So the radar's yes-or-no output must not go
+// there: a missing radar would look like a person, and an empty room would cost 0.33 mA. The
+// radar's serial line rests high, so it may.
+Radar radar(Serial1, /*someonePin=*/D7, /*rxPin=*/D0, /*txPin=*/D6);
 PresenceWatch watch;
 
 // What the radar is busy with

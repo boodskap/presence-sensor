@@ -96,16 +96,28 @@ Use PETG or ASA with 4 walls and 0.2 mm layers. Nothing needs supports, and the 
 | Battery pack +, − | XIAO BAT+, BAT− pads |
 | Radar 3V3 | 3V3 |
 | Radar GND | GND |
-| Radar OT1 (it sends) | D7 |
+| Radar OT1 (it sends) | D0, on the XIAO itself, after the cut below |
 | Radar RX (it listens) | D6 |
-| Radar OT2 (somebody is there) | D0 |
+| Radar OT2 (somebody is there) | D7 |
 | 100 µF and 100 nF capacitors | both between the radar's 3V3 and GND, the 100 µF with its + to 3V3 |
 
 The radar sleeps most of the time, but takes short gulps of up to about 120 mA. The capacitors supply part of that, so put them close to the radar.
 
 **Use 3V3 only.** The radar takes 3.0 to 3.6 V.
 
-The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them.
+The radio board uses D1 to D5 and D8 to D10, so leave those free.
+
+### Before you join the two boards
+
+The radio board has a 10 kΩ resistor from D0 to 3V3 and a small button from D0 to GND. They would act on the radar's line, so D0 must not reach the radio board.
+
+1. Solder the battery lead to the BAT pads under the XIAO, because the radio board covers them.
+2. **Cut the XIAO's D0 pin** flush with its black plastic strip. D0 is the first pin on the left, seen from above with the USB socket at the top. If the strip is not soldered yet, pull that one pin out of it instead.
+3. Solder the wire for the radar's OT1 to D0 on the XIAO itself.
+4. Fit the radio board onto the XIAO. Then measure between D0 and 3V3, **with no battery, no USB and no radar connected.** The meter must not show about 10 kΩ. If it does, D0 still touches the radio board.
+
+> [!IMPORTANT]
+> An earlier version of this page had the radar's OT1 on D7 and OT2 on D0. Do not use that wiring, or a program from before this change: a missing radar could look like a person, and the resistor would take 0.33 mA whenever nobody is there. By calculation, that shortens the battery life from about 9 months to about 4. If you wired one that way, swap the two wires, cut the pin and load the new program.
 
 ## Loading the firmware
 
@@ -128,12 +140,14 @@ First load the firmware and try everything on the table.
 ![Left: radar and radio in the open case. Right: the radar in its holder behind the lid](docs/images/inside.png)
 
 1. Glue the spring half of the contacts into the case's tower, with its wires led out through the opening.
-2. Solder everything as in the wiring diagram, with about 8 cm of wire to the radar, so that the lid can come off. Insulate every joint. Shorten the radar's pins if they touch the floor.
+2. Cut the XIAO's D0 pin and check it, as described under [Before you join the two boards](#before-you-join-the-two-boards). Solder everything else as in the wiring diagram, with about 8 cm of wire to the radar, so that the lid can come off. Insulate every joint. Shorten the radar's pins if they touch the floor.
 3. Lay the radar into the holder behind the lid, **with its two golden antennas and the black chip toward the lid.** Its five pins point into the case. The board rests on three small steps. Fix it with a little hot glue at the guides, and keep glue, wires and tape out of the space between the board and the window.
 4. Stick in the radio at the other end, with the reset button and the USB socket up. Keep its antenna flat along the end wall beside it, as far from the radar as it goes, and away from the battery. Keep all wires behind the radar, not in front of it. Screw on the lid.
 5. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. Keep the cell's bare wires apart all the time, and do not solder onto the cell itself.
 6. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover.
 7. Put the pack's two tabs into the slots, and press the other end down until it clicks.
+
+**Test it before you hang it up.** Wait a minute, walk in front of it, and check that the receiver shows `presence` as yes. Then leave the room for ten minutes: it must change to no. `sensor_fault` must stay no.
 
 ### Hanging it up
 
