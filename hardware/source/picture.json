@@ -1,0 +1,62 @@
+{
+ "model": "model.json",
+ "out": "../../docs/images",
+ "looks": {
+  "case": "white",
+  "lid": "white",
+  "pack": "blue",
+  "cover": "teal",
+  "cell": "lipo",
+  "charger": "pcb",
+  "radio": "xiao_radio",
+  "radar": "pcb"
+ },
+ "exploded": {
+  "rows": [
+   "lid",
+   "radar",
+   "pack",
+   [
+    "cell",
+    "charger"
+   ],
+   "cover",
+   "radio",
+   "case"
+  ],
+  "labels": {
+   "lid": [
+    "Lid",
+    "printed, thin radar window"
+   ],
+   "radar": [
+    "Presence radar",
+    "HLK-LD2410S, 24 GHz"
+   ],
+   "radio": [
+    "XIAO nRF52840 + LoRa",
+    "Wio-SX1262, 865 MHz"
+   ],
+   "pack": [
+    "Battery pack shell",
+    "printed"
+   ],
+   "cell": [
+    "LiPo battery",
+    "103450, 1800 mAh"
+   ],
+   "charger": [
+    "Charger board",
+    "TP4056, USB-C"
+   ],
+   "cover": [
+    "Pack cover",
+    "printed"
+   ],
+   "case": [
+    "Case",
+    "printed, stays on the wall"
+   ]
+  }
+ }
+}

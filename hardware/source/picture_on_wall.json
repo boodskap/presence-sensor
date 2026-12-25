@@ -1,0 +1,87 @@
+{
+ "model": "model_on_wall.json",
+ "out": "../../docs/images",
+ "looks": {
+  "case": "white",
+  "lid": "white",
+  "pack": "blue",
+  "cover": "teal",
+  "cell": "lipo",
+  "charger": "pcb",
+  "radio": "xiao_radio",
+  "radar": "pcb"
+ },
+ "cutaway": {
+  "cut": [
+   "case",
+   "lid",
+   "pack"
+  ],
+  "plane": {
+   "axis": "y",
+   "at": -17,
+   "remove": "-"
+  },
+  "view": [
+   -0.35,
+   -1,
+   0.38
+  ],
+  "scene": [
+   {
+    "name": "wall",
+    "box": [
+     124,
+     10,
+     108
+    ],
+    "at": [
+     0,
+     5.1,
+     36
+    ],
+    "look": "wall"
+   }
+  ],
+  "labels": {
+   "radar": [
+    "Presence radar",
+    "looks into the room"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "sends the reading"
+   ],
+   "lid": [
+    "Lid, cut open",
+    "has a thin radar window",
+    "l"
+   ],
+   "cell": [
+    "LiPo battery",
+    "inside the pack",
+    "r"
+   ],
+   "charger": [
+    "Charger board",
+    "USB-C",
+    "l"
+   ],
+   "pack": [
+    "Battery pack, cut open",
+    "tips out to charge",
+    "r"
+   ],
+   "case": [
+    "Case",
+    "stays on the wall",
+    "r"
+   ],
+   "wall": [
+    "Wall",
+    "1.5 to 2 m high, indoors",
+    "l"
+   ]
+  }
+ }
+}

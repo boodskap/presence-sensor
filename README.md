@@ -43,6 +43,14 @@ flowchart LR
 | Sees through thin walls and doors | yes, so it needs care | no |
 | Calculated battery life | about 9 months (3 to 13) | 9 to 15 months |
 
+## How it fits together
+
+![Cutaway of the presence sensor on a wall, with the lid and the battery pack cut open to show the radar, the radio, the battery and the charger board](docs/images/cutaway.png)
+
+![Exploded view of the presence sensor with every main part named](docs/images/exploded.png)
+
+The pictures are drawn from the 3D model. Small details on the bought boards are simplified, and wires, screws, contacts and the antenna are left out.
+
 ## Parts and cost
 
 About **₹2,660** for one sensor, before delivery. Prices come from Indian shops' pages and listings in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
