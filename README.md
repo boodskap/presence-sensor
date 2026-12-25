@@ -310,6 +310,12 @@ The sensor sees nothing while the pack is out, and `count` starts again at 0. A 
 - **Privacy.** It tells when people are at home, also when they sleep, and it can see into the next room. Readings to the home receiver are signed, so they cannot be forged without your key, but they are not encrypted. LoRaWAN encrypts them. Tell the people who live or work there, and do not use it to watch somebody in secret.
 - **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. The radar sends at 24 to 24.25 GHz with about 10 mW. Check the rules for both in your country.
 
+## Packaging
+
+![The open box from above, with the room presence sensor and its parts in their thermocol pockets](docs/images/packaging_open.png)
+
+A snug cardboard box, 160 x 135 x 75 mm inside, with pockets cut from flat thermocol (EPS) sheets. [`packaging`](packaging) has the cutting files, full-size paper patterns and a packing guide, with notes on sending the battery. It is a design: nothing has been cut or drop-tested yet.
+
 ## To make this a product
 
 **Untested so far:** the print and its snap fit, the wiring, the circuit board, the radio range, the battery life, how well the radar sees through the window, how far it notices a person at rest, how it copes with Indian ceiling fans, whether the LoRa radio disturbs it, whether the 3.3 V supply holds when both draw their peaks together, and years of use.
@@ -347,6 +353,7 @@ The sensor sees nothing while the pack is out, and `count` starts again at 0. A 
 | [`hardware/pcb`](hardware/pcb) | The circuit board: a KiCad 9 project, a STEP file, and the files for the board maker in `fabrication` |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
+| [`packaging`](packaging) | Cardboard box and thermocol insert: cutting files, paper patterns and the packing guide |
 
 The radar's figures and messages come from Hi-Link's *HLK-LD2410S User Manual V1.2* and *Serial Communication Protocol V1.00*. The order of the teaching commands follows open projects that use the module.
 
