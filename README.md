@@ -8,6 +8,10 @@ A battery sensor that tells you whether somebody is in a room, meant to notice a
 
 The case is 83 × 75 × 24 mm, and 1.4 mm longer where the latch holds on. The radar sits behind the square on the lid, so there is no hole and no lens.
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!IMPORTANT]
 > This is a proof of concept, meant for a company to take and develop into a finished product. The program compiles and its logic is tested on a computer against a pretend radar, but nothing has been printed, wired or run on real boards yet. Have someone qualified check the design and the wiring before you use it.
 
@@ -128,9 +132,7 @@ The radio board has a 10 kΩ resistor from D0 to 3V3 and a small button from D0 
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#room-presence-sensor).
 
 The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. You can still wire the sensor by hand instead.
 
