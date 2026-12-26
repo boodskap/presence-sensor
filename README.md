@@ -139,6 +139,8 @@ The board replaces the wiring above. The radio boards are the same bought ones, 
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/presence_sensor_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 **What is different from the hand wiring**
 
 - The radar has its own 3.3 V regulator (U3, MCP1700), fed from the battery, because it takes short gulps of up to about 120 mA. The regulator needs about 2 µA for itself, which hardly changes the battery life.
